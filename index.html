@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio</title>
+
+    <style>
+
+        *{
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body{
+            padding: 0px;
+            margin: 0px;
+            /* box-sizing: border-box; */
+            padding-bottom: 10px;
+        }
+
+        h2{
+            text-align: center;
+        }
+
+        nav{
+            padding: 20px;
+            background-color: black;
+            position: sticky;
+            top: 0;
+        }
+
+        nav a{
+            color: white;
+            margin: 20px;
+        }
+
+        .hero{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(130deg, blue, purple, blue);
+            height: 100vh;
+        }
+
+        .hero h1{
+            font-size: 40px;
+            color: white;
+            animation: fadeIn ease-in-out 2s;
+            text-align: center;
+        }
+
+        @keyframes fadeIn{
+            from {opacity: 0;}
+            to{opacity: 1;}
+            
+        }
+
+        .aboutme{
+            padding-left: 10%;
+            padding-right: 10%;
+        }
+
+        .aboutme img{
+            display: block;
+            margin: auto;
+            width: 200px;
+            height: 230px;
+            /* animation: slideIn ease-in-out 1s; */
+        }
+
+        .aboutme img.show{
+            animation: slideIn ease-in-out 1s;
+        }
+
+        @keyframes slideIn {
+            from {transform: translateX(-100px); opacity: 0;}
+            to {transform: translateX(0); opacity: 1;}
+        }
+
+        .aboutme table{
+            width: 100%;
+            margin: auto;
+            border-collapse: collapse;
+        }
+
+        .aboutme table, th, tr{
+            border: 3px solid black;
+            text-align: center;
+        }
+
+        .aboutme h3, ul{
+            text-align: start;
+        }
+
+        .portofolio{
+            display: block;
+        }
+
+        .portofolio-container{
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .project{
+            width: 250px;
+            height: 150px;
+            background-color: lightgray;
+            border-radius: 5%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .project:hover{
+            scale: 1.1;
+        }
+
+        .contact{
+            padding-left: 10%;
+            padding-right: 10%;
+        }
+
+        form {
+    max-width: 500px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    }
+
+    input, textarea {
+        margin: 10px 0;
+        padding: 10px;
+    }
+
+    button {
+        padding: 10px;
+        background: #2575fc;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+        .portfolio-container {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+
+    </style>
+
+</head>
+
+<body>
+
+    <nav>
+        <a href="#aboutme">About Me</a>
+        <a href="#portofolio">Portofolio</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section class="hero">
+        <h1>Welcome to Portofolio</h1>
+    </section>
+
+    <section id = "aboutme" class="aboutme">
+        <h2>About Me</h2>
+        <img src="https://media.tenor.com/3hO1HEc9FN0AAAAe/derrick-rose-lmfao.png" alt="placeholder.jpg">
+        <p>Saya adalah seorang Front-End Developer yang memiliki passion dalam membuat website modern, responsive, dan user-friendly.</p>
+        <h3>Riwayat Pendidikan</h3>
+        <table border= "1", cellpadding = "10">
+            
+            <tr>
+                <td>Tahun</td>
+                <td>Pendidikan</td>
+            </tr>
+
+            <tr>
+                <td>2025</td>
+                <td>SMA</td>
+            </tr>
+
+            <tr>
+                <td>2025 - Sekarang</td>
+                <td>Computer Science BINUS</td>
+            </tr>
+            
+        </table>
+
+        <h3>Software & Bahasa Pemrograman</h3>
+        <ul>
+            <li>C</li>
+            <li>Inggris</li>
+            <li>Java</li>
+            <li>HTML</li>
+            <li>Figma</li>
+        </ul>
+    </section>
+
+    <section id="portofolio" class="portofolio">
+        <h2>Portofolio</h2>
+        <div class="portofolio-container">
+            <div class="project">Projek 1</div>
+            <div class="project">Projek 2</div>
+            <div class="project">Projek 3</div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Contact</h2>
+        <form action="">
+            <label for="name">Nama Lengkap</label>
+            <input type="name" id="name" placeholder="Ex. John Doe" required>
+            <br>
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Ex. johndoe@gmail.com" required>
+            <br>
+            <label for="">Linkedin</label>
+            <input type="url" id="linkedin" placeholder="Ex. https://google.com" required>
+            <br>
+            <label for="comment">Comment</label>
+            <textarea name="comment" id="comment" placeholder="any comment"></textarea>
+            <button type="submit">Submit</button>
+
+        </form>
+    </section>
+    
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const img = document.querySelector(".aboutme img");
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                img.classList.add("show");
+            }
+        });
+    }, {
+        threshold: 0.3
+    });
+
+    observer.observe(img);
+
+});
+</script>
+</body>
+</html>
